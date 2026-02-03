@@ -43,7 +43,7 @@ internal/
 
 ```bash
 # Клонируйте репозиторий
-git clone https://github.com/popklop/linkshrader-api
+git clone https://github.com/popklop/popklop-linkshrader-api.git
 # Запустите через Docker Compose
 docker compose up -d --build
 ```
