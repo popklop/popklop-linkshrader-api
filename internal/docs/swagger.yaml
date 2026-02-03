@@ -1,0 +1,65 @@
+definitions:
+  rest.CreateRequest:
+    properties:
+      url:
+        type: string
+    type: object
+  rest.CreateResponse:
+    properties:
+      short:
+        type: string
+    type: object
+  rest.ErrorResponse:
+    properties:
+      error:
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /{short}:
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: short url
+        in: path
+        name: short
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "404":
+          description: Not Found
+      summary: Возвращает в бади оригинальную ссылку по короткой
+  /shorten:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: original url
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/rest.CreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/rest.CreateResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/rest.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/rest.ErrorResponse'
+      summary: Принимает длинную, возвращает в бади короткую ссылку
+swagger: "2.0"
